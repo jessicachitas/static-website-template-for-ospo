@@ -1,6 +1,5 @@
-import "@patternfly/react-core/dist/styles/base.css";
 import { useState } from "react";
-import { FormSelect, FormSelectOption } from "@patternfly/react-core";
+import Select from "react-select";
 import Welcome from "@site/src/components/preview-components/Welcome";
 import Welcome2 from "@site/src/components/preview-components/Welcome2";
 import Welcome3 from "@site/src/components/preview-components/Welcome3";
@@ -9,54 +8,55 @@ import About2 from "@site/src/components/preview-components/About2";
 import About3 from "@site/src/components/preview-components/About3";
 import Demo from "@site/src/components/preview-components/Demo";
 import Install from "@site/src/components/preview-components/Install";
+import styles from "./styles.module.css";
 
 export default function Form({ onComponentSelect }) {
-  // Separate state for each component type
-  const [welcomeSelection, setWelcomeSelection] = useState("none");
-  const [aboutSelection, setAboutSelection] = useState("none");
-  const [demoSelection, setDemoSelection] = useState("none");
-  const [installSelection, setInstallSelection] = useState("none");
-
-  const handleWelcomeChange = (_event, value) => {
-    setWelcomeSelection(value);
-  };
-
-  const handleAboutChange = (_event, value) => {
-    setAboutSelection(value);
-  };
-
-  const handleDemoChange = (_event, value) => {
-    setDemoSelection(value);
-  };
-
-  const handleInstallChange = (_event, value) => {
-    setInstallSelection(value);
-  };
-
-  // Options for each dropdown
+  // Options for each dropdown (react-select format)
   const welcomeOptions = [
-    { value: "none", label: "None", disabled: false },
-    { value: "welcome1", label: "Welcome 1", disabled: false },
-    { value: "welcome2", label: "Welcome 2", disabled: false },
-    { value: "welcome3", label: "Welcome 3", disabled: false },
+    { value: "none", label: "None" },
+    { value: "welcome1", label: "Welcome 1" },
+    { value: "welcome2", label: "Welcome 2" },
+    { value: "welcome3", label: "Welcome 3" },
   ];
 
   const aboutOptions = [
-    { value: "none", label: "None", disabled: false },
-    { value: "about1", label: "About 1", disabled: false },
-    { value: "about2", label: "About 2", disabled: false },
-    { value: "about3", label: "About 3", disabled: false },
+    { value: "none", label: "None" },
+    { value: "about1", label: "About 1" },
+    { value: "about2", label: "About 2" },
+    { value: "about3", label: "About 3" },
   ];
 
   const demoOptions = [
-    { value: "none", label: "None", disabled: false },
-    { value: "demo", label: "Demo", disabled: false },
+    { value: "none", label: "None" },
+    { value: "demo", label: "Demo" },
   ];
 
   const installOptions = [
-    { value: "none", label: "None", disabled: false },
-    { value: "install", label: "Install", disabled: false },
+    { value: "none", label: "None" },
+    { value: "install", label: "Install" },
   ];
+
+  // Separate state for each component type (react-select uses objects)
+  const [welcomeSelection, setWelcomeSelection] = useState(welcomeOptions[0]);
+  const [aboutSelection, setAboutSelection] = useState(aboutOptions[0]);
+  const [demoSelection, setDemoSelection] = useState(demoOptions[0]);
+  const [installSelection, setInstallSelection] = useState(installOptions[0]);
+
+  const handleWelcomeChange = (selectedOption) => {
+    setWelcomeSelection(selectedOption);
+  };
+
+  const handleAboutChange = (selectedOption) => {
+    setAboutSelection(selectedOption);
+  };
+
+  const handleDemoChange = (selectedOption) => {
+    setDemoSelection(selectedOption);
+  };
+
+  const handleInstallChange = (selectedOption) => {
+    setInstallSelection(selectedOption);
+  };
 
   // Function to get component by selection value
   const getComponent = (selection) => {
@@ -84,25 +84,25 @@ export default function Form({ onComponentSelect }) {
 
   // Get all selected components
   const selectedComponents = [];
-  if (welcomeSelection !== "none")
+  if (welcomeSelection?.value !== "none")
     selectedComponents.push({
-      component: getComponent(welcomeSelection),
-      name: welcomeOptions.find((opt) => opt.value === welcomeSelection)?.label,
+      component: getComponent(welcomeSelection.value),
+      name: welcomeSelection.label,
     });
-  if (aboutSelection !== "none")
+  if (aboutSelection?.value !== "none")
     selectedComponents.push({
-      component: getComponent(aboutSelection),
-      name: aboutOptions.find((opt) => opt.value === aboutSelection)?.label,
+      component: getComponent(aboutSelection.value),
+      name: aboutSelection.label,
     });
-  if (demoSelection !== "none")
+  if (demoSelection?.value !== "none")
     selectedComponents.push({
-      component: getComponent(demoSelection),
-      name: demoOptions.find((opt) => opt.value === demoSelection)?.label,
+      component: getComponent(demoSelection.value),
+      name: demoSelection.label,
     });
-  if (installSelection !== "none")
+  if (installSelection?.value !== "none")
     selectedComponents.push({
-      component: getComponent(installSelection),
-      name: installOptions.find((opt) => opt.value === installSelection)?.label,
+      component: getComponent(installSelection.value),
+      name: installSelection.label,
     });
 
   // Check if any components are selected
@@ -145,86 +145,54 @@ export default function Form({ onComponentSelect }) {
         >
           {/* Welcome Section */}
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#666" }}>
+            <h4 style={{ marginBottom: "10px" }}>
               Welcome Section
             </h4>
-            <FormSelect
+            <Select
               value={welcomeSelection}
               onChange={handleWelcomeChange}
-              aria-label="Welcome Section Select"
-            >
-              {welcomeOptions.map((option, index) => (
-                <FormSelectOption
-                  isDisabled={option.disabled}
-                  key={index}
-                  value={option.value}
-                  label={option.label}
-                />
-              ))}
-            </FormSelect>
+              options={welcomeOptions}
+              className={styles.reactSelect}
+            />
           </div>
 
           {/* About Section */}
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#666" }}>
+            <h4 style={{ marginBottom: "10px"  }}>
               About Section
             </h4>
-            <FormSelect
+            <Select
               value={aboutSelection}
               onChange={handleAboutChange}
-              aria-label="About Section Select"
-            >
-              {aboutOptions.map((option, index) => (
-                <FormSelectOption
-                  isDisabled={option.disabled}
-                  key={index}
-                  value={option.value}
-                  label={option.label}
-                />
-              ))}
-            </FormSelect>
+              options={aboutOptions}
+              className={styles.reactSelect}
+            />
           </div>
 
           {/* Demo Section */}
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#666" }}>
+            <h4 style={{ marginBottom: "10px" }}>
               Demo Section
             </h4>
-            <FormSelect
+            <Select
               value={demoSelection}
               onChange={handleDemoChange}
-              aria-label="Demo Section Select"
-            >
-              {demoOptions.map((option, index) => (
-                <FormSelectOption
-                  isDisabled={option.disabled}
-                  key={index}
-                  value={option.value}
-                  label={option.label}
-                />
-              ))}
-            </FormSelect>
+              options={demoOptions}
+              className={styles.reactSelect}
+            />
           </div>
 
           {/* Install Section */}
           <div>
-            <h4 style={{ marginBottom: "10px", color: "#666" }}>
+            <h4 style={{ marginBottom: "10px" }}>
               Install Section
             </h4>
-            <FormSelect
+            <Select
               value={installSelection}
               onChange={handleInstallChange}
-              aria-label="Install Section Select"
-            >
-              {installOptions.map((option, index) => (
-                <FormSelectOption
-                  isDisabled={option.disabled}
-                  key={index}
-                  value={option.value}
-                  label={option.label}
-                />
-              ))}
-            </FormSelect>
+              options={installOptions}
+              className={styles.reactSelect}
+            />
           </div>
         </div>
       </div>
